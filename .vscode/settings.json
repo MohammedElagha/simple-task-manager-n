@@ -1,0 +1,10 @@
+{
+  "php.suggest.basic": false,
+  "php.validate.enable": false,
+  "emmet.includeLanguages": {
+    "blade": "html"
+  },
+  "tailwindCSS.includeLanguages": {
+    "blade": "html"
+  }
+}
