@@ -13,6 +13,7 @@ services:
       - "127.0.0.1:8080:80"   # Apache on the host terminates HTTPS and proxies here
     volumes:
       - app-storage:/var/www/html/storage
+      - /var/log/apache2:/var/log/apache2:ro   # host Apache logs for the monitoring page
 
   db:
     image: mysql:8.0

@@ -69,6 +69,10 @@ COPY docker/supervisord.conf /etc/supervisord.conf
 COPY docker/entrypoint.sh    /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh
 
+# Let php-fpm (www-data) read the host's Apache logs mounted at /var/log/apache2
+# (root:adm 0640 on Ubuntu; gid 4 is "adm" on both host and Alpine).
+RUN addgroup www-data adm
+
 # App code (own everything as www-data; php:8.3-fpm-alpine ships this user as UID/GID 82)
 WORKDIR /var/www/html
 COPY --chown=www-data:www-data . .

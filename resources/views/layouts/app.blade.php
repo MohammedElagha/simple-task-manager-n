@@ -731,6 +731,10 @@
                class="nav-link {{ request()->is('admin/*') ? 'active' : '' }} mb-1">
                 <i class="bi bi-shield"></i> Admin
             </a>
+            <a href="{{ route('monitor') }}"
+               class="nav-link {{ request()->routeIs('monitor') ? 'active' : '' }} mb-1">
+                <i class="bi bi-activity"></i> Monitoring
+            </a>
             @endif
             @endauth
         </nav>
@@ -813,6 +817,11 @@
                    class="nav-link {{ request()->is('admin/*') ? 'active' : '' }} mb-1">
                     <i class="bi bi-shield"></i>
                     <span class="nav-label">Admin</span>
+                </a>
+                <a href="{{ route('monitor') }}"
+                   class="nav-link {{ request()->routeIs('monitor') ? 'active' : '' }} mb-1">
+                    <i class="bi bi-activity"></i>
+                    <span class="nav-label">Monitoring</span>
                 </a>
                 @endif
                 @endauth

@@ -13,3 +13,10 @@ Artisan::command('inspire', function () {
 Schedule::command('tasks:materialize-recurring')
     ->dailyAt('02:00')
     ->withoutOverlapping();
+
+// Monitoring dashboard: a sample every minute, a small load test once a day.
+Schedule::command('monitor:collect')->everyMinute()->withoutOverlapping()->runInBackground();
+Schedule::command('monitor:load-test')
+    ->dailyAt(config('monitor.loadtest.time'))
+    ->withoutOverlapping()
+    ->runInBackground();

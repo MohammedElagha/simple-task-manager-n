@@ -5,6 +5,7 @@
 
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\MonitorController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SubtaskController;
 use App\Http\Controllers\TaskController;
@@ -32,6 +33,11 @@ Route::get('/', function () {
 
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    // Admin-only monitoring (the controller checks role === 'admin')
+    Route::get('/admin/monitor', [MonitorController::class, 'index'])->name('monitor');
+    Route::get('/admin/monitor/live', [MonitorController::class, 'live'])->name('monitor.live');
+    Route::get('/admin/monitor/data', [MonitorController::class, 'data'])->name('monitor.data');
 
     // Smart views
     Route::get('/today',    [TaskViewController::class, 'today'])->name('today');
