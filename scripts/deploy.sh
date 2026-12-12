@@ -9,7 +9,7 @@ cd "$(dirname "$0")/.."
 : "${DEPLOY_HOST:?Set DEPLOY_HOST in scripts/deploy.env}"
 : "${DEPLOY_USER:?Set DEPLOY_USER in scripts/deploy.env}"
 DEPLOY_KEY="${DEPLOY_KEY:-}"
-REMOTE_DIR="${REMOTE_DIR:-~/stm}"
+REMOTE_DIR="${REMOTE_DIR:-stm}"
 BRANCH="${BRANCH:-main}"
 WAIT_CI="${WAIT_CI:-1}"
 
@@ -41,7 +41,7 @@ SSH_OPTS=(-o StrictHostKeyChecking=accept-new -o IdentitiesOnly=yes)
 
 ssh "${SSH_OPTS[@]}" "$DEPLOY_USER@$DEPLOY_HOST" REMOTE_DIR="$REMOTE_DIR" BRANCH="$BRANCH" 'bash -s' <<'REMOTE'
 set -euo pipefail
-cd "${REMOTE_DIR/#\~/$HOME}"
+cd "$REMOTE_DIR"
 [ -f .env ] || { echo "Missing .env in $PWD — create it from .env.production.example"; exit 1; }
 
 if [ -d .git ]; then
