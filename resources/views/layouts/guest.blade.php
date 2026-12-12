@@ -165,7 +165,12 @@
 
     <div class="auth-wrapper">
         <div class="auth-logo">
-            <div class="logo-circle"><i class="bi bi-check2-all"></i></div>
+            <div class="logo-circle">
+                <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-label="Task Manager logo">
+                    <rect x="5" y="5" width="26" height="26" rx="7" stroke="#fff" stroke-width="2.5"/>
+                    <path d="M11 18.5l5 5 9-10" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
             <h1>Task Manager</h1>
             <p>Stay organized, stay productive</p>
         </div>
