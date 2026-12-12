@@ -13,7 +13,7 @@ chmod -R ug+rwX storage bootstrap/cache database
 
 # Seed the SQLite file if it's missing (named volume on first boot)
 DB_FILE="${DB_DATABASE:-$APP_ROOT/database/database.sqlite}"
-if [ ! -f "$DB_FILE" ]; then
+if [ "${DB_CONNECTION:-sqlite}" = "sqlite" ] && [ ! -f "$DB_FILE" ]; then
     echo "[entrypoint] creating empty SQLite database at $DB_FILE"
     touch "$DB_FILE"
     chown www-data:www-data "$DB_FILE"

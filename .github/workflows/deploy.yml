@@ -1,0 +1,65 @@
+name: deploy
+
+# On every push to main: build the Docker image, push it to GHCR,
+# then SSH into the EC2 server and restart the stack with the new image.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  IMAGE: ghcr.io/mohammedelagha/simple-task-manager-n
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: true
+          tags: |
+            ${{ env.IMAGE }}:latest
+            ${{ env.IMAGE }}:sha-${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy to EC2
+        env:
+          EC2_HOST: ${{ secrets.EC2_HOST }}
+          EC2_USER: ${{ secrets.EC2_USER }}
+          EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+          GHCR_USER: ${{ github.actor }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          install -m 600 /dev/null key.pem
+          echo "$EC2_SSH_KEY" > key.pem
+          SSH="ssh -i key.pem -o StrictHostKeyChecking=no -o IdentitiesOnly=yes $EC2_USER@$EC2_HOST"
+          $SSH 'mkdir -p ~/stm'
+          $SSH 'cat > ~/stm/docker-compose.yml' < docker-compose.ec2.yml
+          $SSH "cd ~/stm && echo '$GHCR_TOKEN' | docker login ghcr.io -u '$GHCR_USER' --password-stdin \
+            && docker compose pull app \
+            && docker compose up -d \
+            && docker image prune -f"
+          $SSH 'cd ~/stm && docker compose ps'

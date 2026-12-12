@@ -1,0 +1,35 @@
+# Production stack for the EC2 workshop server (app + MySQL).
+# Lives in ~/stm/ on the server next to a .env file. The CI deploy job copies
+# this file there and runs `docker compose pull && docker compose up -d`.
+services:
+  app:
+    image: ghcr.io/mohammedelagha/simple-task-manager-n:latest
+    restart: unless-stopped
+    env_file: .env
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:80"   # Apache on the host terminates HTTPS and proxies here
+    volumes:
+      - app-storage:/var/www/html/storage
+
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE}
+      MYSQL_USER: ${DB_USERNAME}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  app-storage:
+  db-data:
