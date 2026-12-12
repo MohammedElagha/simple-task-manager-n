@@ -9,23 +9,23 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
         :root {
-            --purple-400: #a78bfa;
-            --purple-500: #8b5cf6;
-            --purple-600: #7c3aed;
-            --purple-700: #6d28d9;
-            --purple-800: #5b21b6;
-            --bg:       #f5f3ff;
+            --purple-400: #9ca3af;
+            --purple-500: #6b7280;
+            --purple-600: #4b5563;
+            --purple-700: #374151;
+            --purple-800: #1f2937;
+            --bg:       #f3f4f6;
             --surface:  rgba(255,255,255,0.80);
-            --border:   rgba(124,58,237,0.15);
-            --text:     #1e1b4b;
+            --border:   rgba(75,85,99,0.15);
+            --text:     #1f2937;
             --text-muted: #6b7280;
         }
         [data-theme="dark"] {
-            --bg:       #0f0a1e;
-            --surface:  rgba(30,20,60,0.85);
-            --border:   rgba(167,139,250,0.2);
-            --text:     #ede9fe;
-            --text-muted: #a78bfa;
+            --bg:       #111827;
+            --surface:  rgba(31,41,55,0.85);
+            --border:   rgba(156,163,175,0.2);
+            --text:     #f3f4f6;
+            --text-muted: #9ca3af;
         }
 
         *, *::before, *::after { transition: background-color .3s ease, color .2s ease; }
@@ -39,13 +39,13 @@
         }
         [data-theme="light"] body {
             background-image:
-                radial-gradient(ellipse at 15% 15%, rgba(139,92,246,.22) 0%, transparent 50%),
-                radial-gradient(ellipse at 85% 85%, rgba(109,40,217,.16) 0%, transparent 50%);
+                radial-gradient(ellipse at 15% 15%, rgba(107,114,128,.22) 0%, transparent 50%),
+                radial-gradient(ellipse at 85% 85%, rgba(55,65,81,.16) 0%, transparent 50%);
         }
         [data-theme="dark"] body {
             background-image:
-                radial-gradient(ellipse at 15% 15%, rgba(109,40,217,.3) 0%, transparent 50%),
-                radial-gradient(ellipse at 85% 85%, rgba(76,29,149,.35) 0%, transparent 50%);
+                radial-gradient(ellipse at 15% 15%, rgba(55,65,81,.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 85% 85%, rgba(31,41,55,.35) 0%, transparent 50%);
         }
 
         /* Floating orbs */
@@ -74,7 +74,7 @@
             border-radius: 18px;
             display: inline-flex; align-items: center; justify-content: center;
             font-size: 1.75rem; color: #fff;
-            box-shadow: 0 8px 24px rgba(124,58,237,.45);
+            box-shadow: 0 8px 24px rgba(75,85,99,.45);
             margin-bottom: .75rem;
         }
         .auth-logo h1 { font-size: 1.4rem; font-weight: 700; color: var(--text); margin: 0; }
@@ -92,19 +92,19 @@
         }
 
         .form-control {
-            background: rgba(124,58,237,.06) !important;
+            background: rgba(75,85,99,.06) !important;
             border: 1px solid var(--border) !important;
             color: var(--text) !important;
             border-radius: 12px !important;
             padding: .7rem 1rem !important;
         }
         [data-theme="dark"] .form-control {
-            background: rgba(124,58,237,.15) !important;
+            background: rgba(75,85,99,.15) !important;
         }
         .form-control::placeholder { color: var(--text-muted) !important; }
         .form-control:focus {
             border-color: var(--purple-500) !important;
-            box-shadow: 0 0 0 3px rgba(139,92,246,.2) !important;
+            box-shadow: 0 0 0 3px rgba(107,114,128,.2) !important;
         }
         .form-label { color: var(--text); font-weight: 500; font-size: .875rem; }
 
@@ -120,7 +120,7 @@
             border: none; color: #fff;
             border-radius: 12px; padding: .75rem;
             font-weight: 600; font-size: 1rem; width: 100%;
-            box-shadow: 0 4px 16px rgba(124,58,237,.4);
+            box-shadow: 0 4px 16px rgba(75,85,99,.4);
             position: relative; overflow: hidden;
         }
         .btn-auth::before {
@@ -129,7 +129,7 @@
             opacity: 0; transition: opacity .2s;
         }
         .btn-auth:hover::before { opacity: 1; }
-        .btn-auth:hover { color: #fff; box-shadow: 0 6px 22px rgba(124,58,237,.55); transform: translateY(-1px); }
+        .btn-auth:hover { color: #fff; box-shadow: 0 6px 22px rgba(75,85,99,.55); transform: translateY(-1px); }
         .btn-auth:active { transform: translateY(0); }
 
         .divider { display: flex; align-items: center; gap: .75rem; color: var(--text-muted); font-size: .8rem; margin: 1.25rem 0; }
@@ -147,7 +147,7 @@
             cursor: pointer; z-index: 100;
             box-shadow: 0 2px 12px rgba(0,0,0,.12);
         }
-        .theme-btn-top:hover { background: rgba(124,58,237,.1); }
+        .theme-btn-top:hover { background: rgba(75,85,99,.1); }
 
         @keyframes fadeUp   { from { opacity:0; transform: translateY(28px); } to { opacity:1; transform:translateY(0); } }
         @keyframes fadeDown { from { opacity:0; transform: translateY(-16px); } to { opacity:1; transform:translateY(0); } }
