@@ -9,7 +9,22 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SubtaskController;
 use App\Http\Controllers\TaskController;
 use App\Http\Controllers\TaskViewController;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Session\Middleware\StartSession;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
+
+// Health check: app is up and the database answers. No auth/session needed.
+Route::get('/health', function (): JsonResponse {
+    try {
+        DB::select('select 1');
+    } catch (\Throwable $e) {
+        report($e);
+        return response()->json(['status' => 'error', 'database' => 'down'], 503);
+    }
+
+    return response()->json(['status' => 'ok', 'database' => 'up']);
+})->withoutMiddleware([StartSession::class]);
 
 Route::get('/', function () {
     return redirect()->route('dashboard');
